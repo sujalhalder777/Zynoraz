@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zynora - We Build Websites. You Grow.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #58CC02;
+            --primary-dark: #43A000;
+            --secondary: #FF9600;
+            --accent: #1CB0F6;
+            --accent-light: #84D8FF;
+            --purple: #CE82FF;
+            --pink: #FF4B4B;
+            --yellow: #FFC800;
+            --navy: #0A1628;
+            --dark: #1F1F1F;
+            --light: #F7F7F7;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Floating Shapes Background */
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.15;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape-1 {
+            top: 10%;
+            left: 5%;
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            top: 60%;
+            right: 10%;
+            width: 120px;
+            height: 120px;
+            background: var(--accent);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation-delay: -5s;
+        }
+
+        .shape-3 {
+            bottom: 20%;
+            left: 15%;
+            width: 60px;
+            height: 60px;
+            background: var(--purple);
+            border-radius: 50%;
+            animation-delay: -10s;
+        }
+
+        .shape-4 {
+            top: 30%;
+            right: 20%;
+            width: 100px;
+            height: 100px;
+            background: var(--secondary);
+            border-radius: 50% 20% 50% 20%;
+            animation-delay: -15s;
+        }
+
+        .shape-5 {
+            bottom: 40%;
+            right: 5%;
+            width: 50px;
+            height: 50px;
+            background: var(--pink);
+            border-radius: 50%;
+            animation-delay: -8s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(90deg); }
+            50% { transform: translateY(0) rotate(180deg); }
+            75% { transform: translateY(30px) rotate(270deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-container img {
+            height: 45px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 0 var(--primary-dark), 0 6px 15px rgba(88, 204, 2, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 var(--primary-dark), 0 8px 20px rgba(88, 204, 2, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 0 #1899D6, 0 6px 15px rgba(28, 176, 246, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #1899D6, 0 8px 20px rgba(28, 176, 246, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 50px 80px;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, #FFF9E6 0%, #E6F7FF 50%, #F0FFE6 100%);
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 64px;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 span {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-text h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: var(--yellow);
+            opacity: 0.4;
+            border-radius: 10px;
+            z-index: -1;
+        }
+
+        .hero-text p {
+            font-size: 22px;
+            color: #5C5C5C;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            font-weight: 600;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            transform: rotate(2deg);
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image:hover img {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .hero-badge {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            background: var(--pink);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 14px;
+            box-shadow: 0 8px 25px rgba(255, 75, 75, 0.4);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Wave Divider */
+        .wave-divider {
+            position: relative;
+            z-index: 1;
+        }
+
+        .wave-divider svg {
+            display: block;
+            width: 100%;
+            height: 120px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 50px;
+            position: relative;
+            z-index: 1;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .section-header h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 48px;
+            color: var(--navy);
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            font-size: 20px;
+            color: #5C5C5C;
+            font-weight: 600;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            border: 3px solid transparent;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .feature-icon.green { background: #E6F7E6; }
+        .feature-icon.blue { background: #E6F4FF; }
+        .feature-icon.purple { background: #F3E6FF; }
+
+        .feature-card h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            color: var(--navy);
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            font-size: 16px;
+            color: #5C5C5C;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .feature-examples {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-examples h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+
+        .feature-examples ul {
+            list-style: none;
+        }
+
+        .feature-examples li {
+            padding: 8px 0;
+            padding-left: 28px;
+            position: relative;
+            font-size: 15px;
+            color: #3C3C3C;
+            font-weight: 600;
+        }
+
+        .feature-examples li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 18px;
+        }
+
+        /* Colorful Section */
+        .colorful-section {
+            padding: 100px 50px;
+            background: linear-gradient(135deg, var(--purple) 0%, var(--accent) 100%);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .colorful-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .colorful-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .colorful-text h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 48px;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+        }
+
+        .colorful-text p {
+            font-size: 20px;
+            color: rgba(255,255,255,0.9);
+            line-height: 1.7;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .colorful-image {
+            position: relative;
+        }
+
+        .colorful-image img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+            border: 5px solid rgba(255,255,255,0.3);
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 42px;
+            color: white;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: rgba(255,255,255,0.8);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Services Detail Section */
+        .services-detail {
+            padding: 100px 50px;
+            background: var(--light);
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-row {
+            max-width: 1200px;
+            margin: 0 auto 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .service-row:nth-child(even) {
+            direction: rtl;
+        }
+
+        .service-row:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .service-image {
+            position: relative;
+        }
+
+        .service-image img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            transition: transform 0.4s ease;
+        }
+
+        .service-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .service-image::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .service-row:nth-child(1) .service-image::after { background: var(--primary); }
+        .service-row:nth-child(2) .service-image::after { background: var(--accent); }
+        .service-row:nth-child(3) .service-image::after { background: var(--purple); }
+
+        .service-text h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 38px;
+            color: var(--navy);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .service-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 22px;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .service-row:nth-child(1) .service-number { background: var(--primary); }
+        .service-row:nth-child(2) .service-number { background: var(--accent); }
+        .service-row:nth-child(3) .service-number { background: var(--purple); }
+
+        .service-text p {
+            font-size: 18px;
+            color: #5C5C5C;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .service-row:nth-child(1) .tag { background: var(--primary); }
+        .service-row:nth-child(2) .tag { background: var(--accent); }
+        .service-row:nth-child(3) .tag { background: var(--purple); }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 50px;
+            background: linear-gradient(135deg, var(--navy) 0%, #1a2a4a 100%);
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="2"/></svg>');
+            background-size: 100px 100px;
+            animation: rotateBackground 60s linear infinite;
+        }
+
+        @keyframes rotateBackground {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 52px;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .cta-content p {
+            font-size: 22px;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            padding: 18px 45px;
+            font-size: 18px;
+            border-radius: 16px;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--navy);
+            box-shadow: 0 4px 0 #E0E0E0, 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #E0E0E0, 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 3px solid white;
+            box-shadow: 0 4px 0 rgba(255,255,255,0.3);
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--navy);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy);
+            color: white;
+            padding: 60px 50px 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand img {
+            height: 50px;
+            margin-bottom: 15px;
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.6);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .footer-links h4 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links a {
+            display: block;
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            padding: 8px 0;
+            font-size: 15px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-content,
+            .colorful-content,
+            .service-row,
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 42px;
+            }
+
+            .service-row:nth-child(even) {
+                direction: ltr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--purple));
+            z-index: 1001;
+            transition: width 0.1s;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Floating Background Shapes -->
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+        <div class="shape shape-5"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-container">
+            <img src="/mnt/agents/upload/logo.png.png" alt="Zynora Logo">
+        </div>
+        <div class="nav-links">
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#work">Our Work</a>
+            <a href="#contact">Contact</a>
+            <button class="btn btn-primary">Get Started</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>We Build <span>Websites</span>.<br>You Grow.</h1>
+                <p>Zynora harnesses the power of AI to create stunning digital experiences that drive real business growth. From content to code, we make it happen.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-large">Start Building</button>
+                    <button class="btn btn-secondary btn-large">See Our Work</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://itchronicles.com/wp-content/uploads/2020/11/where-is-ai-used-1024x683.jpg" alt="AI Technology">
+                <div class="hero-badge">AI-Powered 🚀</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave Divider -->
+    <div class="wave-divider">
+        <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white"/>
+        </svg>
+    </div>
+
+    <!-- Features Overview -->
+    <section class="features" id="services">
+        <div class="section-header fade-in">
+            <h2>What We Do With AI</h2>
+            <p>Three powerful ways we leverage artificial intelligence to supercharge your digital presence</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card fade-in">
+                <div class="feature-icon green">✍️</div>
+                <h3>Content Creation</h3>
+                <p>AI-assisted writing that maintains a human touch. We generate high-volume, engaging content while ensuring proper formatting and factual accuracy.</p>
+                <div class="feature-examples">
+                    <h4>Examples</h4>
+                    <ul>
+                        <li>Blog posts & articles</li>
+                        <li>Professional email campaigns</li>
+                        <li>Video & event scripts</li>
+                        <li>Social media captions</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon blue">🎨</div>
+                <h3>Digital Design</h3>
+                <p>Advanced generative art and design platforms create stunning visuals. We generate base layers and mockups, then manually refine for a polished finish.</p>
+                <div class="feature-examples">
+                    <h4>Examples</h4>
+                    <ul>
+                        <li>Web layouts & UI design</li>
+                        <li>Branding materials</li>
+                        <li>Concept art & presentations</li>
+                        <li>Professional portfolios</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon purple">💻</div>
+                <h3>Rapid Coding</h3>
+                <p>AI coding assistants bridge the gap between ideas and functional products. We write boilerplate code, debug errors, and build efficiently.</p>
+                <div class="feature-examples">
+                    <h4>Examples</h4>
+                    <ul>
+                        <li>Web page development</li>
+                        <li>Software scripts</li>
+                        <li>Code debugging</li>
+                        <li>Complex programming solutions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Colorful Promo Section -->
+    <section class="colorful-section">
+        <div class="colorful-content">
+            <div class="colorful-text">
+                <h2>The AI Revolution<br>Is Here</h2>
+                <p>Transform your business with intelligent automation. From content creation to visual design and rapid prototyping, Zynora puts cutting-edge AI to work for you.</p>
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Projects</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">Satisfaction</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Support</span>
+                    </div>
+                </div>
+            </div>
+            <div class="colorful-image">
+                <img src="https://www.wiz.ai/content/uploads/2025/09/Blog-images-scaled.jpg" alt="AI Revolution">
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Services -->
+    <section class="services-detail" id="about">
+        <div class="service-row fade-in">
+            <div class="service-image">
+                <img src="https://itchronicles.com/wp-content/uploads/2020/11/where-is-ai-used-1024x683.jpg" alt="AI Content Creation">
+            </div>
+            <div class="service-text">
+                <h3><span class="service-number">1</span> AI-Assisted Content Creation & Copywriting</h3>
+                <p>Instead of staring at a blank page, our AI acts as a "director" or "editor-in-chief" for AI writing tools. We rapidly generate high-volume, engaging content while ensuring it maintains a human touch, proper formatting, and correct factual data.</p>
+                <div class="service-tags">
+                    <span class="tag">Blog Posts</span>
+                    <span class="tag">Email Campaigns</span>
+                    <span class="tag">Video Scripts</span>
+                    <span class="tag">Social Media</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-row fade-in">
+            <div class="service-image">
+                <img src="https://www.wiz.ai/content/uploads/2025/09/Blog-images-scaled.jpg" alt="Digital Design">
+            </div>
+            <div class="service-text">
+                <h3><span class="service-number">2</span> Digital Design & Visual Concepts</h3>
+                <p>We leverage advanced generative art and design platforms to create stunning, colorful visuals without needing to build every asset from scratch. AI generates base layers, textures, or full mockups, and then we manually refine them for a polished finish.</p>
+                <div class="service-tags">
+                    <span class="tag">Web Layouts</span>
+                    <span class="tag">UI/UX Design</span>
+                    <span class="tag">Branding</span>
+                    <span class="tag">Portfolios</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="service-row fade-in">
+            <div class="service-image">
+                <img src="https://www.neilsahota.com/wp-content/uploads/2022/09/What-is-AI-how-does-it-work.jpg" alt="Rapid Coding">
+            </div>
+            <div class="service-text">
+                <h3><span class="service-number">3</span> Rapid Coding & Web Prototyping</h3>
+                <p>With AI coding assistants, we bridge the gap between an idea and a functional digital product. We use AI to quickly write boilerplate code, debug errors, and explain complex programming concepts, allowing us to build functional web pages or software scripts efficiently.</p>
+                <div class="service-tags">
+                    <span class="tag">Web Development</span>
+                    <span class="tag">Prototyping</span>
+                    <span class="tag">Debugging</span>
+                    <span class="tag">Automation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="cta-content">
+            <h2>Ready to Grow?</h2>
+            <p>Let's build something amazing together. Your vision, powered by AI, crafted by Zynora.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-white btn-large">Start Your Project</button>
+                <button class="btn btn-outline btn-large">Talk to Us</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="/mnt/agents/upload/logo.png.png" alt="Zynora">
+                <p>We Build Websites. You Grow.<br>AI-powered digital solutions for modern businesses.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Services</h4>
+                <a href="#">Content Creation</a>
+                <a href="#">Digital Design</a>
+                <a href="#">Web Development</a>
+                <a href="#">AI Consulting</a>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Our Work</a>
+                <a href="#">Careers</a>
+                <a href="#">Blog</a>
+            </div>
+            <div class="footer-links">
+                <h4>Connect</h4>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">Instagram</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Zynora. All rights reserved. We Build Websites. You Grow.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Fade In Animation on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Button Click Effects
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255,255,255,0.3);
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    pointer-events: none;
+                `;
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = e.clientX - rect.left - size/2 + 'px';
+                ripple.style.top = e.clientY - rect.top - size/2 + 'px';
+
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to { transform: scale(4); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
